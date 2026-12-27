@@ -1,0 +1,40 @@
+<div class="container" onswipe="onSwipe">
+    <list class="list">
+        <list-item class="header">
+            <text class="header-text">Cài đặt</text>
+        </list-item>
+
+        <list-item class="section">
+            <text class="section-text">HIỂN THỊ</text>
+        </list-item>
+        <list-item class="row" onclick="setContain">
+            <text class="row-text">Vừa khung tròn</text>
+            <text class="check" show="{{!cover}}">✓</text>
+        </list-item>
+        <list-item class="row" onclick="setCover">
+            <text class="row-text">Phóng to tối đa</text>
+            <text class="check" show="{{cover}}">✓</text>
+        </list-item>
+
+        <list-item class="section">
+            <text class="section-text">THẺ HIỂN THỊ</text>
+        </list-item>
+        <list-item class="row" for="{{cards}}" onclick="toggleCard($idx)">
+            <text class="row-text">{{$item.title}}</text>
+            <text class="check" show="{{$item.enabled}}">✓</text>
+        </list-item>
+        <list-item class="row" if="{{cards.length == 0}}">
+            <text class="row-text-muted">Chưa có thẻ – đồng bộ từ điện thoại</text>
+        </list-item>
+
+        <list-item class="row" onclick="openPrivacy">
+            <text class="row-text">Quyền riêng tư</text>
+        </list-item>
+        <list-item class="row" onclick="goBack">
+            <text class="back-text">‹ Xem thẻ</text>
+        </list-item>
+        <list-item class="footer">
+            <text class="footer-text">QR Wallet v1.0.0 • viethoavnm</text>
+        </list-item>
+    </list>
+</div>

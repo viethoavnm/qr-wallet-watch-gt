@@ -1,0 +1,38 @@
+<div class="container" onswipe="onSwipe">
+    <!-- Danh sách thẻ đang bật: vuốt dọc để chuyển thẻ -->
+    <swiper class="swiper" vertical="true" loop="false" index="{{index}}" onchange="onChange"
+            if="{{cards.length > 0}}">
+        <stack class="page" for="{{cards}}" onclick="toggleTitle" onlongpress="openSettings">
+            <div class="center">
+                <!-- Bản lite không gắn dữ liệu vào class được nên tách theo từng trường hợp -->
+                <div class="note-frame" if="{{$item.type == 'qr' && !$item.qrOk}}">
+                    <text class="note">Mã QR quá dài cho đồng hồ GT (tối đa 256 ký tự)</text>
+                </div>
+                <div class="frame" elif="{{$item.type == 'qr' && !cover}}">
+                    <qrcode class="qr-contain" value="{{$item.content}}"></qrcode>
+                </div>
+                <div class="frame" elif="{{$item.type == 'qr'}}">
+                    <qrcode class="qr-cover" value="{{$item.content}}"></qrcode>
+                </div>
+                <div class="frame" elif="{{!cover}}">
+                    <image class="img-contain" src="{{$item.src}}"></image>
+                </div>
+                <div class="frame" else>
+                    <image class="img-cover" src="{{$item.src}}"></image>
+                </div>
+            </div>
+            <div class="title-bar" show="{{showTitle}}">
+                <text class="title">{{$item.title}}</text>
+            </div>
+            <div class="hint-bar" show="{{showTitle}}">
+                <text class="hint">{{$idx + 1}}/{{cards.length}} • giữ để mở cài đặt</text>
+            </div>
+        </stack>
+    </swiper>
+
+    <!-- Chưa có thẻ nào đang bật -->
+    <div class="empty" else onlongpress="openSettings">
+        <text class="empty-title">Chưa có thẻ</text>
+        <text class="empty-hint">{{emptyHint}}</text>
+    </div>
+</div>

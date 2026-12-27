@@ -1,0 +1,22 @@
+/node_modules
+/oh_modules
+/local.properties
+/.idea
+**/build
+/.hvigor
+.cxx
+/.clangd
+/.clang-format
+/.clang-tidy
+**/.test
+/.appanalyzer
+
+# Khóa ký và gói build, không bao giờ commit
+*.p12
+*.cer
+*.p7b
+*.csr
+*.jks
+*.hap
+*.app
+.DS_Store

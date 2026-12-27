@@ -1,0 +1,34 @@
+<div class="container" onswipe="onSwipe">
+    <list class="list">
+        <list-item class="header">
+            <text class="header-text">Quyền riêng tư</text>
+        </list-item>
+
+        <list-item class="para-item">
+            <text class="para">QR Wallet không thu thập, không gửi lên máy chủ và không chia sẻ dữ liệu cá nhân của bạn.</text>
+        </list-item>
+        <list-item class="para-item">
+            <text class="para">Tên thẻ, nội dung mã QR và ảnh thẻ chỉ được lưu trong app trên đồng hồ này.</text>
+        </list-item>
+        <list-item class="para-item">
+            <text class="para">Dữ liệu chỉ đến từ app QR Wallet trên điện thoại của bạn, qua Bluetooth.</text>
+        </list-item>
+        <list-item class="para-item">
+            <text class="para">Muốn xóa dữ liệu: xóa thẻ trên điện thoại rồi đồng bộ lại, hoặc gỡ app khỏi đồng hồ.</text>
+        </list-item>
+
+        <list-item class="qr-item" if="{{hasUrl}}">
+            <div class="qr-frame">
+                <qrcode class="qr" value="{{url}}"></qrcode>
+            </div>
+        </list-item>
+        <list-item class="note-item" if="{{hasUrl}}">
+            <text class="note">Quét mã để đọc chính sách đầy đủ</text>
+        </list-item>
+
+        <list-item class="row" onclick="goBack">
+            <text class="back-text">‹ Cài đặt</text>
+        </list-item>
+        <list-item class="footer"></list-item>
+    </list>
+</div>

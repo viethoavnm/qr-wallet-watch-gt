@@ -1,0 +1,12 @@
+{
+  "string": [
+    {
+      "name": "MainAbility_desc",
+      "value": "Hiển thị mã QR và ảnh thẻ trên đồng hồ"
+    },
+    {
+      "name": "MainAbility_label",
+      "value": "QR Wallet"
+    }
+  ]
+}

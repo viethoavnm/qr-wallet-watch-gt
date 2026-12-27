@@ -1,0 +1,8 @@
+{
+  "modelVersion": "6.1.1",
+  "description": "QR Wallet cho Huawei WATCH GT (lite wearable).",
+  "dependencies": {
+  },
+  "devDependencies": {
+  }
+}
